@@ -1,3 +1,6 @@
+from fastapi.routing import APIRouter
+
+
 import uuid
 from typing import Any
 
@@ -26,7 +29,7 @@ from app.models import (
 )
 from app.utils import generate_new_account_email, send_email
 
-router = APIRouter(prefix="/users", tags=["users"])
+router: APIRouter = APIRouter(prefix="/users", tags=["users"])
 
 
 @router.get("/me", summary="Get current user", description="Get current user information from Keycloak authentication")

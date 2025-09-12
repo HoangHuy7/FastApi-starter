@@ -1,323 +1,129 @@
-# FastAPI Initializr
+# FastAPI Initializr 🚀
 
-Welcome to your new FastAPI project! This project is designed to be a robust starting point for building modern, scalable, and production-ready web APIs with Python. Inspired by the convenience of Spring Initializr, it provides a clean project structure, essential features, and pre-configured tools to get you up and running in minutes.
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/downloads/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.114.2%2B-009485)](https://fastapi.tiangolo.com/)
+[![Keycloak](https://img.shields.io/badge/Keycloak-26%2B-orange)](https://www.keycloak.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue)](https://www.postgresql.org/)
+[![Docker](https://img.shields.io/badge/Docker-Compose-blue)](https://www.docker.com/)
 
-## ✨ Features
+A production-ready, scalable boilerplate for building modern web APIs with Python. Kickstart your next project with an enterprise-grade architecture that includes authentication, database integration, and containerization out of the box.
 
-*   **Modern Tech Stack**: Built with FastAPI, Pydantic, and SQLModel for a best-in-class developer experience.
-*   **User Management**: Full authentication and authorization system out-of-the-box, including:
-    *   User registration
-    *   JWT-based login
-    *   Password recovery
-    *   Superuser creation
-*   **Keycloak Integration**: User authentication and authorization through Keycloak 26+.
-*   **Database Integration**: Comes with SQLModel for intuitive and powerful database interactions, configured for PostgreSQL.
-*   **Asynchronous Support**: Fully async, from the database to the API endpoints.
-*   **Email Notifications**: Pre-configured email sending for user actions like registration and password resets, with beautiful MJML templates.
-*   **Dependency Management**: Uses `uv` for fast and reliable dependency management.
-*   **Containerization**: Includes a `Dockerfile` and `docker-compose.yml` for easy containerization and deployment with PostgreSQL and Keycloak.
-*   **Tooling**: Pre-configured with `ruff` for linting and `mypy` for static type checking.
+## ✨ Key Features
 
-## 🌳 Project Structure
+- **🚀 Modern Stack**: FastAPI + SQLModel + Pydantic for high-performance APIs
+- **🔐 Enterprise Authentication**: JWT-based auth with Keycloak SSO integration
+- **🗄️ Database Ready**: PostgreSQL integration with SQLModel ORM
+- **🐳 Containerized**: Docker & Docker Compose for easy deployment
+- **📧 Email System**: Beautiful email templates with MJML
+- **🛠️ Developer Tools**: Pre-configured with Ruff, MyPy, and more
+- **🌐 API Documentation**: Interactive Swagger UI included
+- **🔒 Security**: Best practices for password hashing, JWT tokens, and CORS
 
-<pre>
+## 🎯 Quick Start
+
+```bash
+# Clone the repository
+git clone https://github.com/HoangHuy7/FastApiInitial.git
+cd FastAPIInitial
+
+# Copy and configure environment variables
+cp .env.example .env
+# Edit .env with your settings
+
+# Start all services with Docker Compose
+docker compose up -d
+```
+
+Your API will be available at `http://localhost:8000` with interactive documentation at `http://localhost:8000/docs`
+
+## 🏗️ Architecture Overview
+
+```
 .
-├── app/
-│   ├── __init__.py
-│   ├── crud.py
-│   ├── main.py
-│   ├── models.py
-│   ├── utils.py
-│   ├── api/
-│   │   ├── __init__.py
-│   │   ├── deps.py
-│   │   ├── keycloak_deps.py
-│   │   ├── keycloak_deps_global.py
-│   │   ├── middleware.py
-│   │   ├── main.py
-│   │   └── routes/
-│   │       ├── __init__.py
-│   │       ├── users.py
-│   │       ├── keycloak.py
-│   │       └── utils.py
-│   ├── core/
-│   │   ├── __init__.py
-│   │   ├── config.py
-│   │   ├── db.py
-│   │   ├── keycloak.py
-│   │   └── security.py
-│   └── email-templates/
-│       └── src/
-│           ├── new_account.mjml
-│           ├── reset_password.mjml
-│           └── test_email.mjml
-├── .dockerignore
-├── .env.example
-├── .gitignore
-├── docker-compose.yml
-├── Dockerfile
-├── poetry.lock
-├── pyproject.toml
-├── README.md
-├── README.vi.md
-├── test_main.http
-└── uv.lock
-</pre>
-
-## 🚀 Tech Stack
-
-*   **Backend**: FastAPI, Uvicorn
-*   **Database**: PostgreSQL, SQLModel
-*   **Data Validation**: Pydantic
-*   **Authentication**: Passlib (for password hashing), PyJWT (for JWT tokens), Keycloak (for SSO authentication)
-*   **Email Templating**: Jinja2, MJML
-*   **Dependency Management**: `uv`
-*   **Containerization**: Docker, Docker Compose
-
-## ⚙️ Setup and Configuration
-
-### 1. Prerequisites
-
-*   Python 3.10+
-*   Docker and Docker Compose
-
-### 2. Installation
-
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/HoangHuy7/FastApiInitial.git
-    cd FastAPIInitial
-    ```
-
-2.  **Create the environment file:**
-    Copy the `.env.example` file to `.env` and update the variables with your configuration details (database credentials, secret keys, etc.).
-    ```bash
-    cp .env.example .env
-    ```
-
-3.  **Configure environment variables:**
-    Open the `.env` file and update the following values (or keep defaults for quick start):
-    ```env
-    SECRET_KEY=your-secret-key-here  # Change to a secure random string
-    FIRST_SUPERUSER=admin@example.com
-    FIRST_SUPERUSER_PASSWORD=your-superuser-password
-    POSTGRES_PASSWORD=your-database-password
-    KEYCLOAK_CLIENT_SECRET=your-keycloak-client-secret
-    ```
-
-### 3. Running the Application with Docker Compose (Recommended)
-
-To run the application along with a PostgreSQL database and Keycloak in Docker containers:
-
-```bash
-docker-compose up -d
+├── app/                 # Main application
+│   ├── api/             # API routes and dependencies
+│   ├── core/            # Configuration and security
+│   ├── email-templates/ # MJML email templates
+│   └── ...              # Models, CRUD operations, utilities
+├── docker-compose.yml   # Service orchestration
+└── Dockerfile           # Application container
 ```
 
-This command will:
-1. Start a PostgreSQL version 16 container
-2. Start a Keycloak version 26+ container
-3. Build and start the FastAPI application container
-4. Automatically connect the application to the database and Keycloak
+## 🛠️ Tech Stack
 
-The API will be available at `http://localhost:8000`.
-Keycloak will be available at `http://localhost:8080`.
+| Component        | Technology          |
+|------------------|---------------------|
+| **Framework**    | FastAPI             |
+| **Database**     | PostgreSQL          |
+| **ORM**          | SQLModel            |
+| **Validation**   | Pydantic            |
+| **Auth**         | Keycloak + JWT      |
+| **Deployment**   | Docker + Compose    |
+| **Dependencies** | uv (ultra-fast pip) |
 
-To stop the containers:
+## 📚 Documentation
+
+Interactive API documentation is available at:
+- **Swagger UI**: `http://localhost:8000/docs`
+- **ReDoc**: `http://localhost:8000/redoc`
+
+## 🔧 Services
+
+When running with Docker Compose, the following services are started:
+
+- **FastAPI App**: `http://localhost:8000`
+- **PostgreSQL DB**: `localhost:5432`
+- **Keycloak**: `http://localhost:8080`
+
+## 🚀 Deployment
+
+### With Docker (Recommended)
 
 ```bash
-docker-compose down
+# Build and start all services
+docker compose up -d
+
+# Stop services
+docker compose down
+
+# Clean start (removes data)
+docker compose down -v && docker compose up -d
 ```
 
-To remove the containers and database data:
+### Manual Installation
 
 ```bash
-docker-compose down -v
-```
-
-### 4. Accessing the Application
-
-After running docker-compose:
-
-1. Access the API documentation at: `http://localhost:8000/docs`
-2. Access the API redoc at: `http://localhost:8000/redoc`
-3. Access the Keycloak admin console at: `http://localhost:8080/admin`
-   - Username: admin
-   - Password: admin
-
-### 5. Keycloak Configuration (First Time)
-
-After Keycloak is running, you need to configure a few things:
-
-1. Access the Keycloak admin console: `http://localhost:8080/admin`
-2. Login with admin/admin credentials
-3. Create a new client for your FastAPI application:
-   - Select Realm (e.g., master)
-   - Go to "Clients" menu -> "Create"
-   - Client ID: `fastapi-client`
-   - Client Protocol: `openid-connect`
-   - Root URL: `http://localhost:8000`
-4. Configure the client:
-   - Access Type: `confidential`
-   - Service Accounts Enabled: `on`
-   - Authorization Enabled: `on`
-   - Save
-5. Get the client secret:
-   - Go to the "Credentials" tab
-   - Copy the "Secret" value
-   - Update your `.env` file: `KEYCLOAK_CLIENT_SECRET=your-copied-secret`
-
-#### Alternative: Import Client Configuration
-
-Instead of manually creating the client, you can import the provided configuration:
-
-1. Access the Keycloak admin console: `http://localhost:8080/admin`
-2. Login with admin/admin credentials
-3. Select the "master" realm
-4. Go to "Clients" in the left menu
-5. Click "Create" to create a new client
-6. Click "Select file" in the "Import client" section
-7. Choose the `fastapi-client.json` file from the project root
-8. Click "Save"
-9. The client is now configured with the secret: `MeWxbsMfy6gJMEIfzF1TeffpE0APi5r2`
-10. Update your `.env` file: `KEYCLOAK_CLIENT_SECRET=MeWxbsMfy6gJMEIfzF1TeffpE0APi5r2`
-
-### 6. Creating a Superuser (if needed)
-
-If you need to manually create a superuser, you can run:
-
-```bash
-docker-compose exec web python -c "from app.core.db import init_db; from sqlmodel import Session; from app.core.db import engine; session = Session(engine); init_db(session)"
-```
-
-### 7. Manual Installation (Without Docker)
-
-If you prefer to run the application without Docker:
-
-#### Create a virtual environment and install dependencies:
-It is highly recommended to use a virtual environment to manage project dependencies.
-
-First, create the virtual environment:
-```bash
+# Create virtual environment
 python3 -m venv .venv
-```
-
-Next, activate it:
-```bash
 source .venv/bin/activate
-```
-*(On Windows, use `.venv\Scripts\activate`)*
 
-Finally, install the dependencies using `uv`:
-```bash
+# Install dependencies
 uv pip install .
+
+# Run development server
+uvicorn app.main:app --reload
 ```
 
-#### Running the Application
+## 🤝 Contributing
 
-*   **Development Mode:**
-    For development, you can run the application with hot-reloading enabled:
-    ```bash
-    uvicorn app.main:app --reload
-    ```
-    The API will be available at `http://127.0.0.1:8000`.
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a pull request
 
-*   **Production (Docker):**
-    To build and run the application using Docker:
-    ```bash
-    docker build -t my-fastapi-app .
-    docker run -d -p 8000:8000 --env-file .env my-fastapi-app
-    ```
+## 📄 License
 
-### Build Docker Image
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-You can also build the Docker image separately using the following command:
+## 🧡 Donate
 
-```bash
-docker build -t fastapi-initial .
-```
+If you find this project helpful, you can buy the author a coffee to show your support!
 
-This will create a Docker image named `fastapi-initial` based on the provided `Dockerfile`. You can then run this image using the `docker run` command as shown in the "Production (Docker)" section.
+<a href="https://www.buymeacoffee.com" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
 
-## Keycloak API
-
-The project includes the following sample Keycloak endpoints:
-
-### User Login
-
-**Request:**
-`POST /api/v1/keycloak/login`
-```json
-{
-  "username": "user@example.com",
-  "password": "a_strong_password"
-}
-```
-
-**Response:**
-```json
-{
-  "access_token": "your-keycloak-jwt-token",
-  "token_type": "bearer"
-}
-```
-
-### Get User Info
-
-**Request:**
-`GET /api/v1/keycloak/userinfo`
-`Authorization: Bearer <your-keycloak-jwt-token>`
-
-**Response:**
-```json
-{
-  "sub": "user-id",
-  "email": "user@example.com",
-  "preferred_username": "username",
-  // ... other fields from Keycloak
-}
-```
-
-### Get Current User (Global Middleware)
-
-**Request:**
-`GET /api/v1/users/me`
-`Authorization: Bearer <your-keycloak-jwt-token>`
-
-**Response:**
-```json
-{
-  "sub": "user-id",
-  "email": "user@example.com",
-  "preferred_username": "username",
-  // ... other fields from Keycloak
-}
-```
-
-**Usage Example:**
-```bash
-# First, obtain an access token
-curl -X POST http://localhost:8000/api/v1/keycloak/login \
-  -H "Content-Type: application/json" \
-  -d '{"username": "your_username", "password": "your_password"}'
-
-# Then use the token to get user info
-curl -H "Authorization: Bearer your-access-token" http://localhost:8000/api/v1/users/me
-```
-
-### Create New User
-
-**Request:**
-`POST /api/v1/keycloak/users`
-```json
-{
-  "username": "newuser",
-  "email": "newuser@example.com",
-  "password": "a_strong_password",
-  "first_name": "New",
-  "last_name": "User"
-}
-```
+<p align="center"><img src="/imgs/momo.jpeg" alt="Momo QR Code" width="500"></p>
 
 ---
 
-We hope you enjoy building with FastAPI Initializr. Happy coding! 🚀
+<p align="center">Made with ❤️ | Ready for production deployment</p>

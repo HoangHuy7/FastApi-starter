@@ -54,7 +54,7 @@ def custom_openapi():
         }
     }
     # Apply global security
-    openapi_schema["security"] = [{"BearerAuth": []}]
+    # openapi_schema["security"] = [{"BearerAuth": []}]
     app.openapi_schema = openapi_schema
     return app.openapi_schema
 
