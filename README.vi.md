@@ -135,6 +135,8 @@ Dự án này được cấp phép theo Giấy phép MIT - xem file [LICENSE](LI
 Nếu bạn thấy dự án này hữu ích, bạn có thể mua cho tác giả một ly cà phê để ủng hộ!
 
 <a href="https://www.buymeacoffee.com" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+
+<p align="center"><img src="/imgs/momo.jpeg" alt="Momo QR Code" width="500"></p>
 ---
 
 <p align="center">Được tạo với ❤️ | Sẵn sàng cho triển khai production</p>

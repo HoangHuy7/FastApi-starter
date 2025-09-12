@@ -137,6 +137,8 @@ If you find this project helpful, you can buy the author a coffee to show your s
 
 <a href="https://www.buymeacoffee.com" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
 
+<p align="center"><img src="/imgs/momo.jpeg" alt="Momo QR Code" width="500"></p>
+
 ---
 
 <p align="center">Made with ❤️ | Ready for production deployment</p>
