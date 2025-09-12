@@ -90,6 +90,21 @@ docker compose down
 docker compose down -v && docker compose up -d
 ```
 
+### For Local Development/Debugging
+
+A simplified `docker-compose.dev.yml` file is provided for local development without Keycloak:
+
+```bash
+# Build and start services for development
+docker compose -f docker-compose.dev.yml up -d
+
+# Stop development services
+docker compose -f docker-compose.dev.yml down
+
+# Clean start (removes data)
+docker compose -f docker-compose.dev.yml down -v && docker compose -f docker-compose.dev.yml up -d
+```
+
 ### Manual Installation
 
 ```bash
@@ -121,8 +136,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 If you find this project helpful, you can buy the author a coffee to show your support!
 
 <a href="https://www.buymeacoffee.com" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
-
-<p align="center"><img src="/imgs/momo.jpeg" alt="Momo QR Code" width="500"></p>
 
 ---
 
