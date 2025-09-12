@@ -23,6 +23,7 @@ dependencies = [
     "pyjwt<3.0.0,>=2.8.0",
     "python-keycloak==5.5.0",
     "python-jose==3.5.0",
+    "dependency-injector==4.48.1",
 ]
 
 [tool.uv]
