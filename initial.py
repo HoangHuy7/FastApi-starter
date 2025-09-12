@@ -1,6 +1,7 @@
 # initial.py
 import importlib
 import os
+import uuid
 from typing import Optional, Dict, Any, Type
 
 _registry: Dict[str, Type] = {}
@@ -8,8 +9,9 @@ _instances: Dict[str, Any] = {}
 
 def component(name: Optional[str] = None):
     def wrapper(cls):
-        key = name or cls.__name__
+        key = name or f'{cls.__name__}_{str(uuid.uuid4())}'
         _registry[key] = cls
+        _registry[cls] = cls
         return cls
     return wrapper
 
@@ -38,7 +40,7 @@ def scan_package(package_name: str):
     except ImportError as e:
         print(f"Warning: Could not scan package {package_name}: {e}")
 
-def get_service(key: str):
+def get_service(key: str | type):
     """Get singleton instance of a service"""
     if key not in _instances:
         if key in _registry:

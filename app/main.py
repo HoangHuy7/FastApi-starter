@@ -1,5 +1,7 @@
 import sentry_sdk
 import uvicorn
+import os
+import sys
 from fastapi import FastAPI
 from fastapi.openapi.utils import get_openapi
 from fastapi.routing import APIRoute
@@ -8,7 +10,27 @@ from starlette.middleware.cors import CORSMiddleware
 from app.api.main import api_router
 from app.api.middleware import KeycloakMiddleware
 from app.core.config import settings
+from initial import scan_module, get_service
 
+# Initialize services globally
+# Add current directory to Python path to access services
+current_dir = os.path.dirname(os.path.abspath(__file__))
+parent_dir = os.path.dirname(current_dir)
+sys.path.append(parent_dir)
+
+# Scan all Python files in the parent directory that contain @component decorator
+for filename in os.listdir(parent_dir):
+    if filename.endswith('.py') and filename != 'singleton.py' and filename != '__init__.py':
+        # Check if the file contains @component decorator
+        file_path = os.path.join(parent_dir, filename)
+        try:
+            with open(file_path, 'r') as f:
+                content = f.read()
+                if '@component' in content:
+                    module_name = filename[:-3]  # Remove .py extension
+                    scan_module(module_name)
+        except Exception as e:
+            print(f"Warning: Could not read file {file_path}: {e}")
 
 def custom_generate_unique_id(route: APIRoute) -> str:
     return f"{route.tags[0]}-{route.name}"
