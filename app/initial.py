@@ -1,8 +1,10 @@
 # initial.py
 import importlib
+import logging
 import os
 import uuid
 from typing import Optional, Dict, Any, Type
+logging.basicConfig(level=logging.INFO)
 
 _registry: Dict[str, Type] = {}
 _instances: Dict[str, Any] = {}
@@ -11,6 +13,7 @@ def component(name: Optional[str] = None):
     def wrapper(cls):
         key = name or f'{cls.__name__}_{str(uuid.uuid4())}'
         _registry[key] = cls
+        logging.info(f"Initial component: {cls.__name__} -> {key}")
         _registry[cls] = cls
         return cls
     return wrapper

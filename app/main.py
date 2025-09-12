@@ -1,3 +1,6 @@
+import asyncio
+import logging
+
 import sentry_sdk
 import uvicorn
 import os
@@ -10,27 +13,51 @@ from starlette.middleware.cors import CORSMiddleware
 from app.api.main import api_router
 from app.api.middleware import KeycloakMiddleware
 from app.core.config import settings
-from initial import scan_module, get_service
+from app.core.logger_config import get_logger
+from app.initial import scan_module, get_service
 
-# Initialize services globally
-# Add current directory to Python path to access services
-current_dir = os.path.dirname(os.path.abspath(__file__))
-parent_dir = os.path.dirname(current_dir)
-sys.path.append(parent_dir)
+import os
+import importlib
 
-# Scan all Python files in the parent directory that contain @component decorator
-for filename in os.listdir(parent_dir):
-    if filename.endswith('.py') and filename != 'singleton.py' and filename != '__init__.py':
-        # Check if the file contains @component decorator
-        file_path = os.path.join(parent_dir, filename)
+import os
+import importlib
+import pkgutil
+
+from app.services.services import ServiceB
+
+logger = get_logger(__name__)
+
+
+def initialize_components(base_package: str):
+    """
+    Scan tất cả module trong package base_package,
+    bao gồm subpackages, và import những module có @component
+    """
+    try:
+        package = importlib.import_module(base_package)
+    except ImportError as e:
+        print(f"Could not import package {base_package}: {e}")
+        return
+
+    if hasattr(package, "__path__"):
+        # package có __path__ → có thể chứa subpackages
+        for finder, module_name, is_pkg in pkgutil.walk_packages(package.__path__, package.__name__ + "."):
+            try:
+                importlib.import_module(module_name)
+                print(f"Imported module: {module_name}")
+            except Exception as e:
+                print(f"Warning: Could not import module {module_name}: {e}")
+    else:
+        # module đơn lẻ
         try:
-            with open(file_path, 'r') as f:
-                content = f.read()
-                if '@component' in content:
-                    module_name = filename[:-3]  # Remove .py extension
-                    scan_module(module_name)
+            importlib.import_module(base_package)
+            print(f"Imported module: {base_package}")
         except Exception as e:
-            print(f"Warning: Could not read file {file_path}: {e}")
+            print(f"Warning: Could not import module {base_package}: {e}")
+
+
+initialize_components("app.services")
+
 
 def custom_generate_unique_id(route: APIRoute) -> str:
     return f"{route.tags[0]}-{route.name}"
@@ -58,6 +85,7 @@ if settings.all_cors_origins:
 # Add Keycloak middleware after CORS middleware
 app.add_middleware(KeycloakMiddleware)
 
+
 def custom_openapi():
     if app.openapi_schema:
         return app.openapi_schema
@@ -80,9 +108,19 @@ def custom_openapi():
     app.openapi_schema = openapi_schema
     return app.openapi_schema
 
+
 app.openapi = custom_openapi
 
 app.include_router(api_router, prefix=settings.API_V1_STR)
+
+
+@app.on_event("startup")
+async def startup_event():
+    from app.services.base_service import BaseService
+    service_b: BaseService = get_service(ServiceB)
+    result_b = await service_b.do()
+    logger.info("ServiceB result: %s", result_b)
+
 
 if __name__ == "__main__":
     uvicorn.run(
