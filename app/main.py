@@ -1,10 +1,12 @@
 import sentry_sdk
 import uvicorn
 from fastapi import FastAPI
+from fastapi.openapi.utils import get_openapi
 from fastapi.routing import APIRoute
 from starlette.middleware.cors import CORSMiddleware
 
 from app.api.main import api_router
+from app.api.middleware import KeycloakMiddleware
 from app.core.config import settings
 
 
@@ -31,14 +33,39 @@ if settings.all_cors_origins:
         allow_headers=["*"],
     )
 
+# Add Keycloak middleware after CORS middleware
+app.add_middleware(KeycloakMiddleware)
+
+def custom_openapi():
+    if app.openapi_schema:
+        return app.openapi_schema
+    openapi_schema = get_openapi(
+        title=app.title,
+        version=app.version,
+        description=app.description if hasattr(app, 'description') else "API with Swagger + Bearer Token",
+        routes=app.routes,
+    )
+    openapi_schema["components"]["securitySchemes"] = {
+        "BearerAuth": {
+            "type": "http",
+            "scheme": "bearer",
+            "bearerFormat": "JWT",
+            "description": "Keycloak JWT token authentication"
+        }
+    }
+    # Apply global security
+    openapi_schema["security"] = [{"BearerAuth": []}]
+    app.openapi_schema = openapi_schema
+    return app.openapi_schema
+
+app.openapi = custom_openapi
+
 app.include_router(api_router, prefix=settings.API_V1_STR)
-
-
 
 if __name__ == "__main__":
     uvicorn.run(
-        "app.main:app",  # hoặc "__main__:app" nếu file này là entrypoint
+        "app.main:app",
         host="0.0.0.0",
         port=8000,
-        reload=False  # chỉ dùng reload=True khi đang phát triển
+        reload=False
     )

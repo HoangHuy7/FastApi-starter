@@ -1,22 +1,22 @@
 FROM python:3.12-slim
 
-# Cài đặt các công cụ cần thiết
+# Install system dependencies
 RUN apt-get update && apt-get install -y curl build-essential && rm -rf /var/lib/apt/lists/*
 
-# Cài uv từ PyPI
+# Install uv from PyPI
 RUN pip install uv
 
-# Tạo thư mục app
+# Create app directory
 WORKDIR /app
 
-# Copy toàn bộ project
+# Copy project files
 COPY . /app
 
-# Cài dependencies từ pyproject.toml
+# Install dependencies from pyproject.toml
 RUN uv pip install --system .
 
-# Mở cổng
+# Expose port
 EXPOSE 8000
 
-# Chạy app
+# Run the application
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

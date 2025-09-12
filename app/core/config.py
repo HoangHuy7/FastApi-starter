@@ -98,6 +98,13 @@ class Settings(BaseSettings):
     FIRST_SUPERUSER: EmailStr
     FIRST_SUPERUSER_PASSWORD: str
 
+    # Keycloak settings
+    KEYCLOAK_SERVER_URL: str = "http://localhost:8080"
+    KEYCLOAK_REALM: str = "master"
+    KEYCLOAK_CLIENT_ID: str = "fastapi-client"
+    KEYCLOAK_CLIENT_SECRET: str = "your-client-secret"
+    KEYCLOAK_ADMIN_USERNAME: str = "admin"
+    KEYCLOAK_ADMIN_PASSWORD: str = "admin"
 
     @model_validator(mode="after")
     def _enforce_non_default_secrets(self) -> Self:
