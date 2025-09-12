@@ -14,7 +14,17 @@ class KeycloakMiddleware(BaseHTTPMiddleware):
 
     async def dispatch(self, request: Request, call_next):
         # Skip middleware for certain paths (like login, register, etc.)
-        skip_paths = ["/api/v1/login", "/api/v1/register", "/api/v1/docs", "/api/v1/redoc", "/api/v1/openapi.json", "/docs", "/redoc"]
+        skip_paths = [
+            "/api/v1/login", 
+            "/api/v1/register", 
+            "/api/v1/docs", 
+            "/api/v1/redoc", 
+            "/api/v1/openapi.json", 
+            "/docs", 
+            "/redoc", 
+            "/api/v1/keycloak/login",
+            "/api/v1/keycloak/users"
+        ]
         if any(request.url.path.startswith(skip_path) for skip_path in skip_paths):
             request.state.user = None
             response = await call_next(request)
