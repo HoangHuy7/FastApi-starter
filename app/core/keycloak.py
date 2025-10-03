@@ -10,7 +10,19 @@ logger = logging.getLogger(__name__)
 
 
 class KeycloakManager:
-    def __init__(self):
+    """Manages interactions with a Keycloak server.
+
+    This class provides a simplified interface for common Keycloak operations,
+    including user authentication, user information retrieval, and user creation,
+    by wrapping the `python-keycloak` library's OpenID and Admin clients.
+    """
+    def __init__(self) -> None:
+        """Initializes the KeycloakManager.
+
+        Sets up the Keycloak OpenID and Admin clients using configuration
+        from the application settings. It handles potential errors during
+        the admin client initialization.
+        """
         self.server_url = settings.KEYCLOAK_SERVER_URL
         self.realm_name = settings.KEYCLOAK_REALM
         self.client_id = settings.KEYCLOAK_CLIENT_ID
@@ -40,7 +52,15 @@ class KeycloakManager:
             self.keycloak_admin = None
 
     def get_user_info(self, token: str) -> Optional[Dict[str, Any]]:
-        """Get user info from Keycloak using access token"""
+        """Retrieves user information from Keycloak using an access token.
+
+        Args:
+            token: The access token of the user.
+
+        Returns:
+            A dictionary containing the user's information if the token is valid,
+            otherwise None.
+        """
         try:
             user_info = self.keycloak_openid.userinfo(token)
             return user_info
@@ -52,7 +72,15 @@ class KeycloakManager:
             return None
 
     def authenticate_user(self, username: str, password: str) -> Optional[str]:
-        """Authenticate user with Keycloak and return access token"""
+        """Authenticates a user with Keycloak and returns an access token.
+
+        Args:
+            username: The user's username.
+            password: The user's password.
+
+        Returns:
+            The access token string if authentication is successful, otherwise None.
+        """
         try:
             token = self.keycloak_openid.token(username, password)
             return token.get("access_token")
@@ -64,7 +92,20 @@ class KeycloakManager:
             return None
 
     def create_user(self, username: str, email: str, password: str, first_name: str = "", last_name: str = "") -> bool:
-        """Create a new user in Keycloak"""
+        """Creates a new user in Keycloak.
+
+        This operation requires admin privileges.
+
+        Args:
+            username: The username for the new user.
+            email: The email address for the new user.
+            password: The password for the new user.
+            first_name: The user's first name (optional).
+            last_name: The user's last name (optional).
+
+        Returns:
+            True if the user was created successfully, False otherwise.
+        """
         if not self.keycloak_admin:
             logger.error("Keycloak admin client not initialized")
             return False
@@ -91,7 +132,16 @@ class KeycloakManager:
             return False
 
     def get_user_by_username(self, username: str) -> Optional[Dict[str, Any]]:
-        """Get user by username from Keycloak"""
+        """Retrieves a user's details from Keycloak by their username.
+
+        This operation requires admin privileges.
+
+        Args:
+            username: The username to search for.
+
+        Returns:
+            A dictionary containing the user's details if found, otherwise None.
+        """
         if not self.keycloak_admin:
             logger.error("Keycloak admin client not initialized")
             return None

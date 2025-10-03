@@ -13,11 +13,21 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class EmailData:
+    """Data class for holding email content and subject."""
     html_content: str
     subject: str
 
 
 def render_email_template(*, template_name: str, context: dict[str, Any]) -> str:
+    """Renders an email template with the given context.
+
+    Args:
+        template_name: The filename of the email template.
+        context: A dictionary of variables to pass to the template.
+
+    Returns:
+        The rendered HTML content of the email.
+    """
     template_str = (
         Path(__file__).parent / "email-templates" / "build" / template_name
     ).read_text()
@@ -31,6 +41,16 @@ def send_email(
     subject: str = "",
     html_content: str = "",
 ) -> None:
+    """Sends an email using the configured SMTP settings.
+
+    Args:
+        email_to: The recipient's email address.
+        subject: The subject of the email.
+        html_content: The HTML content of the email body.
+
+    Raises:
+        AssertionError: If email settings are not configured.
+    """
     assert settings.emails_enabled, "no provided configuration for email variables"
     message = emails.Message(
         subject=subject,
@@ -51,6 +71,14 @@ def send_email(
 
 
 def generate_test_email(email_to: str) -> EmailData:
+    """Generates a test email.
+
+    Args:
+        email_to: The recipient's email address.
+
+    Returns:
+        An EmailData object containing the subject and HTML content.
+    """
     project_name = settings.PROJECT_NAME
     subject = f"{project_name} - Test email"
     html_content = render_email_template(
@@ -61,6 +89,16 @@ def generate_test_email(email_to: str) -> EmailData:
 
 
 def generate_reset_password_email(email_to: str, email: str, token: str) -> EmailData:
+    """Generates a password reset email.
+
+    Args:
+        email_to: The recipient's email address.
+        email: The user's email address (for display).
+        token: The password reset token.
+
+    Returns:
+        An EmailData object containing the subject and HTML content.
+    """
     project_name = settings.PROJECT_NAME
     subject = f"{project_name} - Password recovery for user {email}"
     link = f"{settings.FRONTEND_HOST}/reset-password?token={token}"
@@ -80,6 +118,16 @@ def generate_reset_password_email(email_to: str, email: str, token: str) -> Emai
 def generate_new_account_email(
     email_to: str, username: str, password: str
 ) -> EmailData:
+    """Generates a new account creation email.
+
+    Args:
+        email_to: The recipient's email address.
+        username: The new user's username.
+        password: The new user's temporary password.
+
+    Returns:
+        An EmailData object containing the subject and HTML content.
+    """
     project_name = settings.PROJECT_NAME
     subject = f"{project_name} - New account for user {username}"
     html_content = render_email_template(

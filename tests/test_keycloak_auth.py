@@ -1,3 +1,18 @@
+"""
+A script to test authenticated access to the FastAPI application.
+
+This script performs the following steps:
+1.  Requests an access token from the Keycloak server using the direct grant
+    (password) flow with admin credentials.
+2.  If successful, it prints the access token.
+3.  Uses the obtained access token to make a request to the protected
+    `/api/v1/users/me` endpoint in the FastAPI application.
+4.  Prints the response from the API, which should contain the user's
+    information if the token is valid.
+
+This script is intended to be run from an environment that can resolve the
+`keycloak` hostname (e.g., within the same Docker network).
+"""
 import requests
 import json
 

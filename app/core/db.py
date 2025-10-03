@@ -14,6 +14,19 @@ engine = create_engine(str(settings.SQLALCHEMY_DATABASE_URI))
 
 
 def init_db(session: Session) -> None:
+    """Initializes the database with a first superuser.
+
+    This function checks if the first superuser, as defined in the application
+    settings, already exists in the database. If not, it creates the superuser
+    with the specified email and password.
+
+    Note:
+        This function assumes that database tables have been created,
+        typically through a migration tool like Alembic.
+
+    Args:
+        session: The database session to use for the operation.
+    """
     # Tables should be created with Alembic migrations
     # But if you don't want to use migrations, create
     # the tables un-commenting the next lines

@@ -28,7 +28,7 @@ cd FastAPIInitial
 
 # Copy and configure environment variables
 cp .env.example .env
-# Edit .env with your settings
+# Important: Open the .env file and fill in your configuration details.
 
 # Start all services with Docker Compose
 docker compose up -d
@@ -40,13 +40,19 @@ Your API will be available at `http://localhost:8000` with interactive documenta
 
 ```
 .
-├── app/                 # Main application
-│   ├── api/             # API routes and dependencies
-│   ├── core/            # Configuration and security
-│   ├── email-templates/ # MJML email templates
-│   └── ...              # Models, CRUD operations, utilities
-├── docker-compose.yml   # Service orchestration
-└── Dockerfile           # Application container
+├── app/                 # Main application source code
+│   ├── api/             # API endpoints, dependencies, and routing
+│   ├── core/            # Core application settings, security, and DB connection
+│   ├── crud.py          # Create, Read, Update, Delete database operations
+│   ├── email-templates/ # MJML source for email templates
+│   ├── initial.py       # Component scanning and service locator setup
+│   ├── models.py        # SQLModel data models and Pydantic schemas
+│   ├── services/        # Business logic and service layer
+│   └── utils.py         # Utility functions (e.g., for sending emails)
+├── tests/               # Application tests
+├── docker-compose.yml   # Service orchestration for production
+├── docker-compose.dev.yml # Simplified orchestration for local development
+└── Dockerfile           # Application container definition
 ```
 
 ## 🛠️ Tech Stack
@@ -61,11 +67,17 @@ Your API will be available at `http://localhost:8000` with interactive documenta
 | **Deployment**   | Docker + Compose    |
 | **Dependencies** | uv (ultra-fast pip) |
 
-## 📚 Documentation
+## 📚 API Documentation
 
-Interactive API documentation is available at:
+Interactive API documentation is automatically generated and available at:
 - **Swagger UI**: `http://localhost:8000/docs`
 - **ReDoc**: `http://localhost:8000/redoc`
+
+## 📖 Code Style and Documentation
+
+This project follows the **Google Style for Python Docstrings**. All modules, functions, classes, and methods have been thoroughly documented to explain their purpose, arguments, and return values. This ensures the codebase is easy to understand, maintain, and extend.
+
+We encourage contributors to adhere to these documentation standards for any new code.
 
 ## 🔧 Services
 

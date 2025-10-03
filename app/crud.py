@@ -8,6 +8,15 @@ from app.models import Item, ItemCreate, User, UserCreate, UserUpdate
 
 
 def create_user(*, session: Session, user_create: UserCreate) -> User:
+    """Creates a new user in the database.
+
+    Args:
+        session: The database session.
+        user_create: The user data to create.
+
+    Returns:
+        The newly created user object.
+    """
     db_obj = User.model_validate(
         user_create, update={"hashed_password": get_password_hash(user_create.password)}
     )
@@ -18,6 +27,16 @@ def create_user(*, session: Session, user_create: UserCreate) -> User:
 
 
 def update_user(*, session: Session, db_user: User, user_in: UserUpdate) -> Any:
+    """Updates a user's information in the database.
+
+    Args:
+        session: The database session.
+        db_user: The existing user object to update.
+        user_in: The new user data.
+
+    Returns:
+        The updated user object.
+    """
     user_data = user_in.model_dump(exclude_unset=True)
     extra_data = {}
     if "password" in user_data:
@@ -32,12 +51,31 @@ def update_user(*, session: Session, db_user: User, user_in: UserUpdate) -> Any:
 
 
 def get_user_by_email(*, session: Session, email: str) -> User | None:
+    """Retrieves a user from the database by email.
+
+    Args:
+        session: The database session.
+        email: The email of the user to retrieve.
+
+    Returns:
+        The user object if found, otherwise None.
+    """
     statement = select(User).where(User.email == email)
     session_user = session.exec(statement).first()
     return session_user
 
 
 def authenticate(*, session: Session, email: str, password: str) -> User | None:
+    """Authenticates a user by email and password.
+
+    Args:
+        session: The database session.
+        email: The user's email.
+        password: The user's password.
+
+    Returns:
+        The authenticated user object if credentials are valid, otherwise None.
+    """
     db_user = get_user_by_email(session=session, email=email)
     if not db_user:
         return None
@@ -47,6 +85,16 @@ def authenticate(*, session: Session, email: str, password: str) -> User | None:
 
 
 def create_item(*, session: Session, item_in: ItemCreate, owner_id: uuid.UUID) -> Item:
+    """Creates a new item associated with a user.
+
+    Args:
+        session: The database session.
+        item_in: The item data to create.
+        owner_id: The ID of the user who owns the item.
+
+    Returns:
+        The newly created item object.
+    """
     db_item = Item.model_validate(item_in, update={"owner_id": owner_id})
     session.add(db_item)
     session.commit()

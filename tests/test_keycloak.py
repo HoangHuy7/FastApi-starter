@@ -9,7 +9,17 @@ import json
 
 
 def test_keycloak_integration():
-    """Test Keycloak integration by creating a user and authenticating"""
+    """Verifies that the Keycloak and FastAPI services are running and integrated.
+
+    This test function performs a series of checks:
+    1. It confirms that the Keycloak server is accessible.
+    2. It confirms that the FastAPI application is running.
+    3. It attempts to access a protected endpoint (`/api/v1/users/me`) without
+       authentication and checks that it correctly returns a 401 Unauthorized status.
+
+    Finally, it prints instructions on how to manually test the authentication
+    flow using `curl`.
+    """
     
     # Base URLs
     fastapi_url = "http://localhost:8000"

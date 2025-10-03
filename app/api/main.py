@@ -10,9 +10,19 @@ from app.core.config import settings
 
 
 def make_auth(router: APIRouter, secure: bool = True) -> APIRouter:
-    """Gắn security cho tất cả route trong router.
-    secure=True → thêm BearerAuth
-    secure=False → bỏ security (public)
+    """Applies security settings to all routes within a router.
+
+    This function iterates through all routes in a given APIRouter and modifies
+    their OpenAPI schema definition to either require Bearer Authentication or
+    be publicly accessible.
+
+    Args:
+        router: The APIRouter to which the security settings will be applied.
+        secure: If True, marks routes as requiring BearerAuth. If False, marks
+                them as public (no security). Defaults to True.
+
+    Returns:
+        The modified APIRouter with updated security definitions.
     """
     for route in router.routes:
         r: Any = route 

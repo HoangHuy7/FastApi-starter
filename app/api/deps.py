@@ -19,10 +19,22 @@ reusable_oauth2 = OAuth2PasswordBearer(
 
 
 def get_db() -> Generator[Session, None, None]:
+    """A dependency that provides a database session.
+
+    This function is a generator that creates a new SQLAlchemy Session for each
+    request that needs it, and ensures the session is closed after the request
+    is finished.
+
+    Yields:
+        A new SQLAlchemy Session object.
+    """
     with Session(engine) as session:
         yield session
 
 
+# Type alias for a database session dependency
 SessionDep = Annotated[Session, Depends(get_db)]
+
+# Type alias for an OAuth2 token dependency
 TokenDep = Annotated[str, Depends(reusable_oauth2)]
 

@@ -8,7 +8,20 @@ logger = get_logger(__name__)
 
 @component("sub")
 class ServiceSubB(BaseService):
-    async def do(self):
+    """A service located in a subpackage, registered as 'sub'.
+
+    This class demonstrates that the component scanning mechanism can discover
+    and register services from subpackages.
+    """
+    async def do(self) -> str:
+        """Performs the primary action of ServiceSubB.
+
+        This method includes a short delay, logs a message, and returns a
+        completion string.
+
+        Returns:
+            The string "ServiceSubB" to indicate completion.
+        """
         await asyncio.sleep(0.1)
-        logger.info(f"ServiceSubB %s","ServiceSubB")
+        logger.info(f"ServiceSubB %s", "ServiceSubB")
         return "ServiceSubB"
